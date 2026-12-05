@@ -3,9 +3,9 @@ entries:
   redis-commander:
   - apiVersion: v2
     appVersion: 0.9.4
-    created: "2026-12-05T19:45:04.933900617Z"
+    created: "2026-12-05T19:45:42.670136406Z"
     description: A Helm chart for redis-commander
-    digest: c271c99d0ea1fdcb33461fac4d0b240ecad43b845ad006df4192da7854ef4b25
+    digest: e07248243d4b08bec47576e1d4f56a91ec5a3aa931ed4f273282aa3a0c0402ba
     home: https://joeferner.github.io/redis-commander
     keywords:
     - redis
@@ -39,4 +39,4 @@ entries:
     urls:
     - https://github.com/joeferner/redis-commander-helm-test/releases/download/v0.9.3-test.2/redis-commander-0.9.3-test.2.tgz
     version: 0.9.3-test.2
-generated: "2026-12-05T19:45:04.93305054Z"
+generated: "2026-12-05T19:45:42.669483974Z"
