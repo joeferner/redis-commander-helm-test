@@ -13,3 +13,17 @@ jobs:
     with:
       tag: ${{ github.event.release.tag_name }}
       oci-registry: ghcr.io/joeferner/charts-test
+  verify-oci:
+    needs: helm
+    runs-on: ubuntu-latest
+    permissions:
+      packages: read
+    steps:
+      - uses: azure/setup-helm@v5
+        with:
+          version: v3.22.1
+      - run: |
+          V="${{ github.event.release.tag_name }}"; V="${V#v}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          helm show chart oci://ghcr.io/joeferner/charts-test/redis-commander --version "$V"
+          helm template t oci://ghcr.io/joeferner/charts-test/redis-commander --version "$V" | grep "image:"
