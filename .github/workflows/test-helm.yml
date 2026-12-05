@@ -1,0 +1,15 @@
+name: Test helm publish (test repo only)
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  helm:
+    permissions:
+      contents: write
+      packages: write
+    uses: ./.github/workflows/helm-publish.yml
+    with:
+      tag: ${{ github.event.release.tag_name }}
+      oci-registry: ghcr.io/joeferner/charts-test
